@@ -171,4 +171,55 @@ Tandis que si on inverse ces deux lignes, la connexion marche sans problème.
 
 Donc oui, l’ordre compte.
 
-*(rapport en cours de rédaction)*
+## Gestionnaire de mots de passe
+
+On dit parfois que les gestionnaires de mots de passe sont une mesure efficace contre le hameçonnage. Qu’en pensez-vous ?
+
+C’est vrai, mais seulement si l’utilisateur fait attention dans sa démarche de connexion sur un site, un compte…, car le gestionnaire de mots de passe stocke tous les mots de passe en fonction de l’adresse d’un site. Par exemple, quand on souhaite se connecter à notre banque, notre ecampus ou autre, si on a enregistré nos mots de passe dans le gestionnaire de mots de passe, à la connexion il doit reconnaître l’adresse et proposer notre mot de passe relié à cette adresse.
+Donc, en cas d’hameçonnage (phishing), si on essaye de se connecter au site ecampus « ecampus-univ-evry.fr », qui est une contrefaçon du vrai, on verra qu’aucun mot de passe n’est proposé pour ce site, donc qu’on ne s’est jamais connecté à ce site : ce n’est pas le site du vrai ecampus que notre gestionnaire de mots de passe connaît. Mais si un utilisateur ne remarque pas cela et qu’il rentre quand même ses mots de passe, l’hameçonnage aura fonctionné.
+
+Testez le gestionnaire de mots de passe Proton Pass via son extension de navigateur.
+
+![Capture 27](images/27.png)
+
+Installation de Proton Pass sur notre station1 (client)
+
+On crée un compte Proton Pass.
+Après connexion, on installe l’extension sur notre navigateur web.
+
+![Capture 28](images/28.png)
+
+![Capture 29](images/29.png)
+
+![Capture 30](images/30.png)
+
+On se connecte par
+exemple au site de
+l’université et on enregistre nos mots de passe dans le gestionnaire de mots de
+passe Proton Pass.
+
+![Capture 31](images/31.png)
+
+Et maintenant, le site est bien enregistré avec nos mots de passe associés, et on voit que, quand on souhaite se connecter, Proton Pass connaît ce site et donne les mots de passe liés à ce site.
+
+![Capture 32](images/32.png)
+
+Proton Pass reconnaît l'adresse exacte shibboleth.univ-evry.fr, donc il ne proposerait rien sur un faux site de phishing comme ecampus-univ-evry.fr.
+
+Proton Pass apporte-t-il quelque chose pour les connexions SSH ?
+
+Le problème, c'est que l'extension Proton Pass fonctionne dans un navigateur web. Quand on est sur un site qui demande un identifiant et un mot de passe, Proton Pass reconnaît ce site grâce à son URL et propose directement les informations sauvegardées dans son gestionnaire de mots de passe. Mais une connexion SSH se fait directement dans un terminal et non dans un navigateur web, donc l'extension ne marchera pas.
+
+Proton Pass a une fonction de clés SSH et d'agent SSH, mais seulement dans l'application de bureau et non dans l'extension du navigateur, et elle n'est accessible qu'avec une offre payante. Dans notre cas, on n'a donc pas pu la tester sur notre machine.
+
+Cette fonctionnalité permet de stocker la clé privée SSH du client dans le coffre Proton Pass, où elle est chiffrée. De façon courante, la clé privée est un fichier dans ~/.ssh/id_ed25519 : si quelqu'un copie ce fichier (vol du PC, virus…), il peut se connecter. Avec Proton Pass, il n'y a plus de fichier en clair.
+
+Proton Pass sert alors d'agent SSH : quand ssh a besoin de la clé pour se connecter, il la demande à Proton Pass, qui ne l'utilise que si notre coffre est déverrouillé (mot de passe principal, empreinte digitale…).
+
+Donc, pour notre maquette actuelle, Proton Pass n'a pas d'utilité avec un compte gratuit. Mais pour un client avec un compte payant, Proton Pass est assez utile en cas de vol ou d'accès à la machine : sans Proton Pass, le pirate pourrait accéder aux serveurs avec la clé privée de ce client, alors qu'avec Proton Pass la clé privée est rangée dans le coffre, où elle est chiffrée.
+
+## Sources
+
+- [IT-Connect — Activer le MFA sur un accès SSH sous Linux](https://www.it-connect.fr/linux-comment-activer-le-mfa-sur-un-acces-ssh/)
+- [UCLouvain — Manuel de pam.d(5)](https://sites.uclouvain.be/SystInfo/manpages/man5/pam.d.5.html)
+- [Proton — SSH agent](https://proton.me/support/ssh-agent)
