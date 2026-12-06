@@ -1,0 +1,28 @@
+# dnscrypt-proxy : envoie les questions DNS en DoH (DNS over HTTPS) aux serveurs de FDN.
+# Debian l'écoute sur 127.0.2.1:53 (fichier dnscrypt-proxy.socket), d'où la liste vide ici.
+listen_addresses = []
+
+# les deux serveurs DoH de FDN, décrits plus bas
+server_names = ['fdn-ns0', 'fdn-ns1']
+
+ipv4_servers = true
+ipv6_servers = false
+doh_servers = true
+dnscrypt_servers = false
+require_dnssec = true
+
+# pas de cache ici : c'est unbound qui garde les réponses en mémoire
+cache = false
+
+# journal : un message par question envoyée, pour vérifier que tout passe par FDN
+[query_log]
+  file = '/var/log/dnscrypt-proxy/query.log'
+
+[static]
+  # ns0.fdn.fr (80.67.169.12), https://ns0.fdn.fr/dns-query
+  [static.'fdn-ns0']
+  stamp = 'sdns://AgcAAAAAAAAADDgwLjY3LjE2OS4xMgAKbnMwLmZkbi5mcgovZG5zLXF1ZXJ5'
+
+  # ns1.fdn.fr (80.67.169.40), https://ns1.fdn.fr/dns-query
+  [static.'fdn-ns1']
+  stamp = 'sdns://AgcAAAAAAAAADDgwLjY3LjE2OS40MAAKbnMxLmZkbi5mcgovZG5zLXF1ZXJ5'
